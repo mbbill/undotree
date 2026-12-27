@@ -165,7 +165,7 @@ if !exists('g:undotree_SignAdded')
     let g:undotree_SignAdded = "++"
 endif
 if !exists('g:undotree_SignChanged')
-    let g:undotree_SignChanged = "~~"
+    let g:undotree_SignChanged = get(g:, 'undotree_SignModified', '~~')
 endif
 if !exists('g:undotree_SignDeleted')
     let g:undotree_SignDeleted = "--"

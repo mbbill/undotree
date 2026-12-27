@@ -411,6 +411,9 @@ Default: "DiffAdd", "DiffDelete" and "DiffChange"
 
 Set the signs to display in the gutter where the file has been changed.
 
+If both g:undotree_SignModified and g:undotree_SignChanged are set,
+g:undotree_SignChanged takes precedence.
+
 SignDeletedEnd is used when the last line of the buffer has been deleted;
 it is not possible to display SignDeleted since the deleted text is actually
 beyond the end of the current buffer version and therefore it is not possible
