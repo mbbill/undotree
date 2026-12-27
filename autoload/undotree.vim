@@ -305,6 +305,7 @@ function! s:undotree.Init() abort
     let self.width = g:undotree_SplitWidth
     let self.opendiff = g:undotree_DiffAutoOpen
     let self.diffmark = -1 " Marker for the diff view
+    let self.diffmarks = {} "{bufnr -> seq}, every buffer has its own marker.
     let self.targetid = -1
     let self.targetBufnr = -1
     let self.rawtree = {}  "data passed from undotree()
@@ -454,6 +455,7 @@ function! s:undotree.ActionDiffMark() abort
     else
         let self.diffmark = seq
     endif
+    let self.diffmarks[self.targetBufnr] = self.diffmark
     call self.UpdateDiff()
     call self.Draw()
     call self.MarkSeqs(0)
@@ -461,6 +463,7 @@ endfunction
 
 function! s:undotree.ActionClearDiffMark() abort
     let self.diffmark = -1
+    let self.diffmarks[self.targetBufnr] = self.diffmark
     call self.UpdateDiff()
     call self.Draw()
     call self.MarkSeqs(1)
@@ -701,6 +704,11 @@ function! s:undotree.Update() abort
     let self.seq_newhead = -1
     call self.ConvertInput(1) "update all.
     call self.Render()
+    " Use the marker of this buffer, unless its state is gone from the history.
+    let self.diffmark = get(self.diffmarks,self.targetBufnr,-1)
+    if !has_key(self.seq2index,self.diffmark)
+        let self.diffmark = -1
+    endif
     call self.SetFocus()
     call self.Draw()
     call self.MarkSeqs(1)
