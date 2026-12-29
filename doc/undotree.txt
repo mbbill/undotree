@@ -120,6 +120,7 @@ Markers
 
   * The = number = marks user chosen change. When this mark is set the
     diff panel displays diff between current seq and marked seq.
+    Every buffer has its own mark.
 
   * Press ? in undotree window for quick help.
 
